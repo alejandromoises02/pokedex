@@ -1,37 +1,41 @@
+import { useState, useEffect } from 'react';
 import { useGetPokemonListQuery } from '../store/pokemonApi';
-import { Grid, Card, Title } from './HomePage.styles';
+import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
+import PokemonCard from '../components/ui/PokemonCard';
+import { Title, Grid, Sentinel, LoadingMore } from './HomePage.styles';
 
-function getIdFromUrl(url) {
-  const parts = url.replace(/\/$/, '').split('/');
-  return parts[parts.length - 1];
-}
-
-function PokemonCard({ name, url }) {
-  const id = getIdFromUrl(url);
-  const sprite = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
-
-  return (
-    <Card>
-      <img src={sprite} alt={name} />
-      <p>#{id} {name}</p>
-    </Card>
-  );
-}
+const LIMIT = 24;
 
 export default function HomePage() {
-  const { data, isLoading, isError } = useGetPokemonListQuery({ limit: 20, offset: 0 });
+  const [offset, setOffset] = useState(0);
+  const [allPokemon, setAllPokemon] = useState([]);
 
-  if (isLoading) return <p style={{ textAlign: 'center', marginTop: 40 }}>Loading...</p>;
-  if (isError) return <p style={{ textAlign: 'center', marginTop: 40 }}>Error cargando Pokémon.</p>;
+  const { data, isFetching } = useGetPokemonListQuery({ limit: LIMIT, offset });
+
+  useEffect(() => {
+    if (!data?.results) return;
+    setAllPokemon((prev) => {
+      const existing = new Set(prev.map((p) => p.name));
+      const fresh = data.results.filter((p) => !existing.has(p.name));
+      return fresh.length ? [...prev, ...fresh] : prev;
+    });
+  }, [data]);
+
+  const sentinelRef = useInfiniteScroll(
+    () => setOffset((prev) => prev + LIMIT),
+    { enabled: !isFetching && !!data?.next }
+  );
 
   return (
     <>
       <Title>Pokédex</Title>
       <Grid>
-        {data?.results.map((p) => (
+        {allPokemon.map((p) => (
           <PokemonCard key={p.name} name={p.name} url={p.url} />
         ))}
       </Grid>
+      <Sentinel ref={sentinelRef} />
+      {isFetching && <LoadingMore>Cargando más Pokémon...</LoadingMore>}
     </>
   );
 }

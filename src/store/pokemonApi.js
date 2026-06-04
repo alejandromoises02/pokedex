@@ -1,8 +1,9 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { POKEAPI_BASE_URL } from '../constants/api';
 
 export const pokemonApi = createApi({
   reducerPath: 'pokemonApi',
-  baseQuery: fetchBaseQuery({ baseUrl: 'https://pokeapi.co/api/v2/' }),
+  baseQuery: fetchBaseQuery({ baseUrl: `${POKEAPI_BASE_URL}/` }),
   endpoints: (builder) => ({
     getPokemonList: builder.query({
       query: ({ limit = 20, offset = 0 } = {}) =>
