@@ -27,10 +27,29 @@ export const Sidebar = styled.aside`
 `;
 
 export const SidebarTitle = styled.h1`
-  padding: 20px 16px 12px;
+  padding: 20px 16px 8px;
   font-size: 1.5rem;
   color: #e63f2a;
   letter-spacing: -0.5px;
+  flex-shrink: 0;
+`;
+
+export const ConnectionBanner = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 16px 10px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: ${({ $online }) => ($online ? '#22c55e' : '#f97316')};
+  flex-shrink: 0;
+`;
+
+export const StatusDot = styled.span`
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: ${({ $online }) => ($online ? '#22c55e' : '#f97316')};
   flex-shrink: 0;
 `;
 

@@ -3,13 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
 import { useFilters } from '../hooks/useFilters';
+import { useConnectionStatus } from '../hooks/useConnectionStatus';
 import { MAX_TEAM_SIZE, selectTeam } from '../store/teamSlice';
 import PokemonCard from '../components/ui/PokemonCard';
 import SkeletonCard from '../components/ui/SkeletonCard';
 import SearchBar from '../components/ui/SearchBar';
 import FilterBar from '../components/ui/FilterBar';
 import {
-  PageLayout, Sidebar, SidebarTitle, TeamNav, TeamNavBadge, CompareNav, Main,
+  PageLayout, Sidebar, SidebarTitle, ConnectionBanner, StatusDot,
+  TeamNav, TeamNavBadge, CompareNav, Main,
   StickyHeader, MobileHeaderRow, MobileTitle, MobileFilterToggle, MobileFilterPanel,
   Grid, Sentinel, ResultCount, EmptyMessage,
 } from './HomePage.styles';
@@ -29,6 +31,7 @@ export default function HomePage() {
 
   const navigate = useNavigate();
   const team = useSelector(selectTeam);
+  const online = useConnectionStatus();
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(hasActiveFilters);
   const activeFilterCount = selectedTypes.length + selectedGens.length;
 
@@ -47,6 +50,10 @@ export default function HomePage() {
     <PageLayout>
       <Sidebar>
         <SidebarTitle>Pokédex</SidebarTitle>
+        <ConnectionBanner $online={online}>
+          <StatusDot $online={online} />
+          {online ? 'En línea' : 'Sin conexión · datos en caché'}
+        </ConnectionBanner>
         <TeamNav onClick={() => navigate('/team')}>
           Mi Equipo
           <TeamNavBadge $full={team.length >= MAX_TEAM_SIZE}>
