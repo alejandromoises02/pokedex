@@ -64,6 +64,25 @@ export const TeamNavBadge = styled.span`
   border-radius: 999px;
 `;
 
+export const CompareNav = styled.button`
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #555;
+  text-align: left;
+  transition: background 0.12s;
+  flex-shrink: 0;
+
+  &:hover { background: rgba(0, 0, 0, 0.04); }
+`;
+
 export const Main = styled.div`
   flex: 1;
   min-width: 0;

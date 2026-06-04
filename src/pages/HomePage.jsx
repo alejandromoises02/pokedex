@@ -9,7 +9,7 @@ import SkeletonCard from '../components/ui/SkeletonCard';
 import SearchBar from '../components/ui/SearchBar';
 import FilterBar from '../components/ui/FilterBar';
 import {
-  PageLayout, Sidebar, SidebarTitle, TeamNav, TeamNavBadge, Main,
+  PageLayout, Sidebar, SidebarTitle, TeamNav, TeamNavBadge, CompareNav, Main,
   StickyHeader, MobileHeaderRow, MobileTitle, MobileFilterToggle, MobileFilterPanel,
   Grid, Sentinel, ResultCount, EmptyMessage,
 } from './HomePage.styles';
@@ -53,6 +53,9 @@ export default function HomePage() {
             {team.length}/{MAX_TEAM_SIZE}
           </TeamNavBadge>
         </TeamNav>
+        <CompareNav onClick={() => navigate('/compare')}>
+          Comparar Pokémon
+        </CompareNav>
         <FilterBar {...filterBarProps} />
       </Sidebar>
 
