@@ -1,3 +1,4 @@
+import toast from 'react-hot-toast';
 import { useDispatch, useSelector } from 'react-redux';
 import { addToTeam, removeFromTeam, selectTeam, MAX_TEAM_SIZE } from '../../store/teamSlice';
 import { Btn } from './TeamButton.styles';
@@ -11,8 +12,15 @@ export default function TeamButton({ name, inline = false }) {
 
   const handleClick = (e) => {
     e.stopPropagation();
-    if (inTeam) dispatch(removeFromTeam(name));
-    else if (!teamFull) dispatch(addToTeam(name));
+    if (inTeam) {
+      dispatch(removeFromTeam(name));
+      toast(`${name} quitado del equipo`, { icon: '☆' });
+    } else if (!teamFull) {
+      dispatch(addToTeam(name));
+      toast.success(`${name} agregado al equipo`);
+    } else {
+      toast.error('El equipo ya está lleno (6/6)');
+    }
   };
 
   return (

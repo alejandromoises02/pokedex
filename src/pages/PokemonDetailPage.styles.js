@@ -7,6 +7,42 @@ export const Page = styled.div`
   background: #f0f0f0;
 `;
 
+export const ErrorState = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 32px;
+  text-align: center;
+`;
+
+export const ErrorTitle = styled.p`
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #555;
+`;
+
+export const ErrorSub = styled.p`
+  font-size: 0.85rem;
+  color: #aaa;
+`;
+
+export const RetryBtn = styled.button`
+  background: #e63f2a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: #c9321f; }
+`;
+
 export const HeroGradient = styled.div`
   background: ${({ $colors }) =>
     $colors.length > 1

@@ -6,6 +6,42 @@ export const Page = styled.div`
   padding: 28px 16px 40px;
 `;
 
+export const EmptyHint = styled.div`
+  text-align: center;
+  padding: 32px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+`;
+
+export const EmptyHintTitle = styled.p`
+  font-size: 1rem;
+  font-weight: 700;
+  color: #555;
+`;
+
+export const EmptyHintSub = styled.p`
+  font-size: 0.82rem;
+  color: #bbb;
+  max-width: 300px;
+`;
+
+export const GoToPokedexBtn = styled.button`
+  margin-top: 8px;
+  background: #e63f2a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 22px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: #c9321f; }
+`;
+
 export const Header = styled.div`
   display: flex;
   align-items: baseline;

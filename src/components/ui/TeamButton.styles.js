@@ -6,8 +6,8 @@ export const Btn = styled.button`
   right: ${({ $inline }) => ($inline ? 'auto' : '6px')};
   width: ${({ $inline }) => ($inline ? 'auto' : '26px')};
   height: ${({ $inline }) => ($inline ? 'auto' : '26px')};
-  padding: ${({ $inline }) => ($inline ? '6px 18px' : '0')};
-  border-radius: 50%;
+  padding: ${({ $inline }) => ($inline ? '8px 20px' : '0')};
+  border-radius: ${({ $inline }) => ($inline ? '8px' : '50%')};
   border: none;
   background: ${({ $inTeam }) => ($inTeam ? '#FFD700' : 'rgba(255,255,255,0.9)')};
   color: ${({ $inTeam }) => ($inTeam ? '#fff' : '#bbb')};
@@ -23,7 +23,7 @@ export const Btn = styled.button`
   z-index: 1;
 
   &:hover:not([disabled]) {
-    transform: scale(1.2);
+    transform: ${({ $inline }) => ($inline ? 'none' : 'scale(1.2)')};
     background: ${({ $inTeam }) => ($inTeam ? '#FFC200' : '#fff')};
     color: ${({ $inTeam }) => ($inTeam ? '#fff' : '#888')};
   }

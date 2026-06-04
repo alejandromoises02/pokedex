@@ -8,6 +8,10 @@ import StatBar from '../components/ui/StatBar';
 import TeamButton from '../components/ui/TeamButton';
 import {
   Page,
+  ErrorState,
+  ErrorTitle,
+  ErrorSub,
+  RetryBtn,
   HeroGradient,
   BackBtn,
   HeroId,
@@ -32,14 +36,28 @@ import {
 export default function PokemonDetailPage() {
   const { name } = useParams();
   const navigate = useNavigate();
-  const { data, isLoading, isError } = useGetPokemonByNameQuery(name);
+  const { data, isLoading, isError, refetch } = useGetPokemonByNameQuery(name);
   const [activeSprite, setActiveSprite] = useState(null);
 
   if (isLoading) {
     return <Page style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Cargando...</Page>;
   }
   if (isError || !data) {
-    return <Page style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Pokémon no encontrado.</Page>;
+    return (
+      <Page>
+        <ErrorState>
+          <ErrorTitle>No se pudo cargar el Pokémon</ErrorTitle>
+          <ErrorSub>Verificá tu conexión e intentá de nuevo.</ErrorSub>
+          <RetryBtn onClick={refetch}>Reintentar</RetryBtn>
+          <RetryBtn
+            onClick={() => navigate(-1)}
+            style={{ background: 'transparent', color: '#aaa', border: '1.5px solid #ddd' }}
+          >
+            Volver
+          </RetryBtn>
+        </ErrorState>
+      </Page>
+    );
   }
 
   const officialArtwork = `${SPRITE_BASE_URL}/${data.id}.png`;

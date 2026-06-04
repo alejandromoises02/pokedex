@@ -10,6 +10,7 @@ import {
   Page, Header, Title, TeamCount, Hint, SlotsGrid,
   Slot, RemoveBtn, SlotSprite, SlotNumber, SlotName,
   SlotTypes, TypeBadge, EmptyIcon, BackLink,
+  EmptyHint, EmptyHintTitle, EmptyHintSub, GoToPokedexBtn,
 } from './TeamPage.styles';
 
 function FilledSlot({ name, dragging, dragOver, onDragStart, onDragEnd, onDragOver, onDragLeave, onDrop, onRemove }) {
@@ -86,6 +87,16 @@ export default function TeamPage() {
         <TeamCount>{team.length} / 6</TeamCount>
       </Header>
       <Hint>Arrastra los Pokémon para reordenarlos.</Hint>
+
+      {team.length === 0 && (
+        <EmptyHint>
+          <EmptyHintTitle>Tu equipo está vacío</EmptyHintTitle>
+          <EmptyHintSub>
+            Explorá el Pokédex y usá ★ en cualquier Pokémon para sumarlo al equipo.
+          </EmptyHintSub>
+          <GoToPokedexBtn onClick={() => navigate('/')}>Ir al Pokédex</GoToPokedexBtn>
+        </EmptyHint>
+      )}
 
       <SlotsGrid>
         {Array.from({ length: 6 }, (_, i) => {
