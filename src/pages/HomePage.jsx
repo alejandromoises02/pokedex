@@ -1,12 +1,15 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import { useInfiniteScroll } from '../hooks/useInfiniteScroll';
 import { useFilters } from '../hooks/useFilters';
+import { MAX_TEAM_SIZE, selectTeam } from '../store/teamSlice';
 import PokemonCard from '../components/ui/PokemonCard';
 import SkeletonCard from '../components/ui/SkeletonCard';
 import SearchBar from '../components/ui/SearchBar';
 import FilterBar from '../components/ui/FilterBar';
 import {
-  PageLayout, Sidebar, SidebarTitle, Main,
+  PageLayout, Sidebar, SidebarTitle, TeamNav, TeamNavBadge, Main,
   StickyHeader, MobileHeaderRow, MobileTitle, MobileFilterToggle, MobileFilterPanel,
   Grid, Sentinel, ResultCount, EmptyMessage,
 } from './HomePage.styles';
@@ -24,6 +27,8 @@ export default function HomePage() {
     isEmpty,
   } = useFilters();
 
+  const navigate = useNavigate();
+  const team = useSelector(selectTeam);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(hasActiveFilters);
   const activeFilterCount = selectedTypes.length + selectedGens.length;
 
@@ -42,6 +47,12 @@ export default function HomePage() {
     <PageLayout>
       <Sidebar>
         <SidebarTitle>Pokédex</SidebarTitle>
+        <TeamNav onClick={() => navigate('/team')}>
+          Mi Equipo
+          <TeamNavBadge $full={team.length >= MAX_TEAM_SIZE}>
+            {team.length}/{MAX_TEAM_SIZE}
+          </TeamNavBadge>
+        </TeamNav>
         <FilterBar {...filterBarProps} />
       </Sidebar>
 

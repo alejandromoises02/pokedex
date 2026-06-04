@@ -5,6 +5,7 @@ import { getTypeColor } from '../utils/typeColors';
 import { formatId } from '../utils/pokemon';
 import { SPRITE_BASE_URL } from '../constants/api';
 import StatBar from '../components/ui/StatBar';
+import TeamButton from '../components/ui/TeamButton';
 import {
   Page,
   HeroGradient,
@@ -73,6 +74,9 @@ export default function PokemonDetailPage() {
             <TypeBadge key={type.name}>{type.name}</TypeBadge>
           ))}
         </TypeRow>
+        <div style={{ marginTop: 12 }}>
+          <TeamButton name={data.name} inline />
+        </div>
       </HeroGradient>
 
       <Body>

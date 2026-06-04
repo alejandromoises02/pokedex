@@ -18,6 +18,7 @@ export const Card = styled.div`
   align-items: center;
   gap: 4px;
   cursor: pointer;
+  position: relative;
   transition: transform 0.15s, box-shadow 0.15s;
 
   &:hover {

@@ -27,12 +27,41 @@ export const Sidebar = styled.aside`
 `;
 
 export const SidebarTitle = styled.h1`
-  padding: 20px 16px 16px;
+  padding: 20px 16px 12px;
   font-size: 1.5rem;
   color: #e63f2a;
   letter-spacing: -0.5px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
   flex-shrink: 0;
+`;
+
+export const TeamNav = styled.button`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: none;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #555;
+  text-align: left;
+  transition: background 0.12s;
+  flex-shrink: 0;
+
+  &:hover { background: rgba(0, 0, 0, 0.04); }
+`;
+
+export const TeamNavBadge = styled.span`
+  background: ${({ $full }) => ($full ? '#e63f2a' : '#333')};
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
 `;
 
 export const Main = styled.div`

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useGetPokemonByNameQuery } from '../../store/pokemonApi';
+import TeamButton from './TeamButton';
 import { getIdFromUrl, formatId } from '../../utils/pokemon';
 import { getTypeColor } from '../../utils/typeColors';
 import { SPRITE_BASE_URL } from '../../constants/api';
@@ -30,6 +31,7 @@ export default function PokemonCard({ name, url }) {
       $typeColor={primaryType ? getTypeColor(primaryType) : null}
       onClick={() => navigate(`/pokemon/${name}`)}
     >
+      <TeamButton name={name} />
       <SpriteWrapper>
         {!imgLoaded && <Skeleton />}
         <Sprite
