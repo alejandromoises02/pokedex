@@ -2,6 +2,8 @@
 
 Aplicación web para explorar, buscar y comparar Pokémon usando la [PokéAPI](https://pokeapi.co/).
 
+**Live demo:** [https://pokedex-al-fer.vercel.app/](https://pokedex-al-fer.vercel.app/)
+
 ## Stack
 
 - **React 18** + **Vite 5**
