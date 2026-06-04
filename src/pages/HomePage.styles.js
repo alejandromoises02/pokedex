@@ -31,6 +31,16 @@ export const Grid = styled.div`
   }
 `;
 
+export const StickyHeader = styled.div`
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(240, 240, 240, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 8px 0 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+`;
+
 export const Sentinel = styled.div`
   height: 1px;
   width: 100%;
@@ -41,4 +51,20 @@ export const LoadingMore = styled.p`
   padding: 20px;
   color: #aaa;
   font-size: 0.85rem;
+`;
+
+export const ResultCount = styled.p`
+  text-align: center;
+  font-size: 0.78rem;
+  color: #bbb;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+`;
+
+export const EmptyMessage = styled.p`
+  text-align: center;
+  padding: 60px 16px;
+  color: #bbb;
+  font-size: 0.95rem;
 `;

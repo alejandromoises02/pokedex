@@ -12,7 +12,14 @@ export const pokemonApi = createApi({
     getPokemonByName: builder.query({
       query: (name) => `pokemon/${name}`,
     }),
+    getAllPokemon: builder.query({
+      query: () => 'pokemon?limit=100000&offset=0',
+    }),
   }),
 });
 
-export const { useGetPokemonListQuery, useGetPokemonByNameQuery } = pokemonApi;
+export const {
+  useGetPokemonListQuery,
+  useGetPokemonByNameQuery,
+  useGetAllPokemonQuery,
+} = pokemonApi;
