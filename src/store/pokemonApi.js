@@ -15,6 +15,9 @@ export const pokemonApi = createApi({
     getAllPokemon: builder.query({
       query: () => 'pokemon?limit=100000&offset=0',
     }),
+    getTypeData: builder.query({
+      query: (type) => `type/${type}`,
+    }),
   }),
 });
 
@@ -22,4 +25,5 @@ export const {
   useGetPokemonListQuery,
   useGetPokemonByNameQuery,
   useGetAllPokemonQuery,
+  useGetTypeDataQuery,
 } = pokemonApi;
